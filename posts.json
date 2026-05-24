@@ -2,14 +2,19 @@
 layout: null
 ---
 [
+  {% assign target_tag = "lolgov" %}
+  {% assign first_post = true %}
   {% for post in site.posts %}
-    {
-      "title": "{{ post.title | escape }}",
-      "date": "{{ post.date | date_to_xmlschema }}",
-      "url": "{{ post.url | absolute_url }}",
-      "excerpt": "{{ post.excerpt | strip_html | strip_newlines | escape }}",
-      "content": "{{ post.content | strip_html | strip_newlines | escape }}"
-    }
-    {% unless forloop.last %},{% endunless %}
+    {% if post.tags contains target_tag %}
+      {% unless first_post %},{% endunless %}
+      {
+        "title": {{ post.title | jsonify }},
+        "date": "{{ post.date | date_to_xmlschema }}",
+        "url": {{ post.url | absolute_url | jsonify }},
+        "excerpt": {{ post.excerpt | strip_html | strip_newlines | jsonify }},
+        "content": {{ post.content | strip_html | strip_newlines | jsonify }}
+      }
+      {% assign first_post = false %}
+    {% endif %}
   {% endfor %}
 ]
